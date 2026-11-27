@@ -199,7 +199,6 @@ html,body{overscroll-behavior:none}
     <button class="tile" data-a="garage"><i>&#128295;</i><b>GARAGE</b><span>Cars &middot; paint &middot; upgrades</span></button>
     <button class="tile wide" data-a="settings"><i>&#9881;</i><b>SETTINGS</b><span>Sound &middot; controls</span></button>
   </div>
-  <button class="link" data-a="to2d">Play 2D version</button>
 </div>
 
 <div class="ov scr" id="setup">
@@ -375,7 +374,6 @@ function misHud(){
   const b=$('ban');if(banT&&banT.life>0&&(st==='play'||st==='pause')){b.style.opacity=Math.min(1,banT.life/.5);b.style.color=banT.c;b.innerHTML=banT.t+'<small>'+banT.s+'</small>';}else b.style.opacity=0;
   const q=$('pop');if(popT&&popT.life>0&&st==='play'){q.style.opacity=Math.min(1,popT.life/.3);q.textContent=popT.t;}else q.style.opacity=0;
 }
-const URL2D='https://claude.ai/artifact/1T4JpqsSog33PVvp1nV6aY';
 let best=+LS.get('rr_best',0)||0,sel=+LS.get('rr_car',0)||0,mp=+LS.get('rr_map',0)||0,mode=+LS.get('rr_mode',0)||0;
 const PRICE=[0,250,600,900,1400,2000,2800,3600,4800,6500,8000,11000,15000,20000];
 const MPRICE=[0,500,1500,3500,7000];
@@ -1329,7 +1327,6 @@ function act(a){
     case 'adjMinus':padS=Math.max(.6,+(padS-.1).toFixed(2));layoutPads();saveAdj();break;
     case 'adjPlus':padS=Math.min(1.6,+(padS+.1).toFixed(2));layoutPads();saveAdj();break;
     case 'adjReset':delete padOv[padKey()];padS=1;layoutPads();saveAdj();break;
-    case 'to2d':{let u=URL2D;try{if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())u='index.html';}catch(e){}location.href=u;break;}
   }
   if(a!=='mnext'&&a!=='mprev')sfx.beep(660);
 }
